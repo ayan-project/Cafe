@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA — Specialty Coffee Roasters</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cormorant Garamond -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bronze: {
+                            100: '#F5E6D3',
+                            200: '#EAD1B3',
+                            300: '#D9B48F',
+                            400: '#C7925E', /* Premium Roasted Amber Gold */
+                            500: '#A37242',
+                            600: '#7F5229',
+                            700: '#5C3414',
+                        },
+                        obsidian: {
+                            50: '#F4F4F6',
+                            100: '#E9E9ED',
+                            800: '#18181C',
+                            900: '#0F0F12',
+                            950: '#060608', /* Deepest luxury void black */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Smooth Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060608;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C7925E;
+            border-radius: 3px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Ambient glowing effects */
+        .glow-orb {
+            filter: blur(130px);
+            opacity: 0.12;
+            pointer-events: none;
+        }
+
+        /* Custom Scroll Reveal Classes */
+        .reveal-node {
+            opacity: 0;
+            transform: translateY(40px) scale(0.98);
+            transition: all 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-node.revealed {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .reveal-stagger-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-node.revealed .reveal-stagger-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Customized Luxury Sliders */
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 4px;
+            border-radius: 2px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #C7925E;
+            border: 2px solid #0F0F12;
+            box-shadow: 0 0 15px rgba(199, 146, 94, 0.6);
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.3);
+        }
+
+        /* Glassmorphic elements */
+        .glass-panel {
+            background: rgba(15, 15, 18, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(199, 146, 94, 0.1);
+        }
+
+        /* Custom select state control */
+        .custom-select-active .options-list {
+            opacity: 1 !important;
+            transform: translateY(0) scale(1) !important;
+            pointer-events: auto !important;
+        }
+        .custom-select-active .chevron-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Floating tooltips */
+        .concept-tooltip {
+            position: relative;
+        }
+        .concept-tooltip::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: -38px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.9);
+            background: #18181C;
+            color: #EAD1B3;
+            border: 1px solid rgba(199, 146, 94, 0.3);
+            padding: 6px 12px;
+            font-size: 10px;
+            font-weight: 500;
+            border-radius: 6px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+            z-index: 100;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        .concept-tooltip:hover::after {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) scale(1);
+        }
+    </style>
+</head>
+<body class="bg-obsidian-950 text-white font-sans selection:bg-bronze-400 selection:text-obsidian-950 overflow-x-hidden">
+
+<!-- Glass Navigation Header -->
+<header class="fixed top-0 left-0 w-full z-50 glass-panel border-b border-white/5 px-6 md:px-12 py-4">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <!-- Logo Brand -->
+        <a href="#home" class="flex items-center gap-2 group concept-tooltip" data-tooltip="[This brand logo & name will be changed to match your custom studio]">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-bronze-600 to-bronze-400 flex items-center justify-center shadow-[0_0_15px_rgba(199,146,94,0.2)]">
+                <span class="font-serif font-bold text-obsidian-950 text-base">A</span>
+            </div>
+            <div>
+                <span class="text-lg font-serif font-bold tracking-widest text-white block">AURA</span>
+                <span class="text-[8px] uppercase tracking-[0.3em] text-bronze-300 block -mt-1" id="nav-tagline">Specialty Roasters</span>
+            </div>
+        </a>
+
+        <!-- Premium Menu Navigation links -->
+        <nav class="hidden md:flex items-center gap-10 text-xs uppercase tracking-widest font-semibold text-zinc-400">
+            <a href="#menu-catalog" class="hover:text-bronze-300 transition-colors duration-300" id="nav-link-catalog">Sensory Menu</a>
+            <a href="#benefits" class="hover:text-bronze-300 transition-colors duration-300" id="nav-link-pillars">Sourcing Pillars</a>
+            <a href="#calculator" class="hover:text-bronze-300 transition-colors duration-300" id="nav-link-calculator">Event Planner</a>
+            <a href="#contact" class="hover:text-bronze-300 transition-colors duration-300" id="nav-link-reserve">Private Booking</a>
+        </nav>
+
+        <!-- Functional controls & Quick toggle -->
+        <div class="flex items-center gap-6">
+            <!-- Glass Dual Language Toggle -->
+            <div class="relative bg-obsidian-900 border border-white/10 p-1 rounded-full flex concept-tooltip" data-tooltip="[A complete bilingual engine is pre-built to target global & local clienteles]">
+                <button id="lang-en" onclick="setLanguage('en')" class="px-3 py-1 rounded-full text-[10px] font-bold tracking-wider transition-all duration-300 bg-bronze-400 text-obsidian-950">EN</button>
+                <button id="lang-al" onclick="setLanguage('al')" class="px-3 py-1 rounded-full text-[10px] font-bold tracking-wider transition-all duration-300 text-zinc-400">AL</button>
+            </div>
+
+            <!-- Instant Social Routing -->
+            <a href="#" target="_blank" class="concept-tooltip text-zinc-400 hover:text-bronze-400 text-lg transition-colors duration-300" data-tooltip="[This will link directly to your official Instagram page]">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <!-- Mobile menu trigger -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-xl text-zinc-300 hover:text-white transition">
+                <i class="fa-solid fa-bars-staggered" id="menu-icon"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <div id="mobile-menu" class="hidden md:hidden absolute left-0 top-full w-full bg-obsidian-950/98 border-b border-zinc-800/60 p-6 flex flex-col gap-4 animate-fade-in">
+        <a href="#menu-catalog" onclick="toggleMobileMenu()" class="text-sm font-semibold tracking-wider text-zinc-300 hover:text-bronze-300" id="mobile-link-catalog">Sensory Menu</a>
+        <a href="#benefits" onclick="toggleMobileMenu()" class="text-sm font-semibold tracking-wider text-zinc-300 hover:text-bronze-300" id="mobile-link-pillars">Sourcing Pillars</a>
+        <a href="#calculator" onclick="toggleMobileMenu()" class="text-sm font-semibold tracking-wider text-zinc-300 hover:text-bronze-300" id="mobile-link-calculator">Event Planner</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="text-sm font-semibold tracking-wider text-zinc-300 hover:text-bronze-300" id="mobile-link-reserve">Private Booking</a>
+    </div>
+</header>
+
+<!-- Hero Section with Animated Atmospheric Orbs -->
+<section id="home" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-6 overflow-hidden">
+    <!-- Premium Background Image Overlay with Parallax style depth -->
+    <div class="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20 scale-105" style="background-image: url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1920&q=80');"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/80 to-transparent"></div>
+
+    <!-- Ambient glowing visual orbs -->
+    <div class="absolute -right-10 top-20 w-[450px] h-[450px] bg-bronze-400/10 rounded-full glow-orb"></div>
+    <div class="absolute -left-20 bottom-10 w-[550px] h-[550px] bg-bronze-600/10 rounded-full glow-orb"></div>
+
+    <div class="relative max-w-5xl mx-auto text-center z-10 flex flex-col items-center">
+        <!-- Social link floating badge -->
+        <div class="reveal-node inline-flex items-center gap-2 bg-obsidian-900/60 backdrop-blur-md border border-bronze-400/20 rounded-full px-5 py-2 text-xs text-bronze-200 mb-8 concept-tooltip" data-tooltip="[This targets your latest cinematic social videos]">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+            <span id="hero-social-label">Follow our sensory roasting journeys on Instagram</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-bronze-400"></i>
+        </div>
+
+        <h1 class="reveal-node text-5xl md:text-8xl font-serif font-light tracking-wide leading-tight mb-8">
+            <span id="hero-title-1">Pouring Artistry of</span><br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-bronze-100 via-bronze-200 to-bronze-400 italic font-normal" id="hero-title-2">Sensory Excellence</span>
+        </h1>
+
+        <p class="reveal-node text-zinc-400 max-w-2xl text-base md:text-xl font-light leading-relaxed mb-12" id="hero-subtitle">
+            A curated menu of micro-lot specialty beans, hand-selected organic origins, and artisanal pastries baked fresh inside our flagship espresso studio.
+        </p>
+
+        <!-- Dynamic Filter Console with Custom UI Select Dropdowns -->
+        <div class="reveal-node w-full max-w-4xl bg-obsidian-900/90 backdrop-blur-xl rounded-2xl p-5 border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
+                
+                <!-- Custom Location Select Dropdown -->
+                <div class="relative custom-select" id="dropdown-location">
+                    <label class="block text-[9px] uppercase tracking-[0.2em] font-bold text-bronze-400/80 text-left mb-1.5 pl-1" id="label-location">Bean Origin</label>
+                    <div onclick="toggleCustomSelect('dropdown-location')" class="flex justify-between items-center bg-obsidian-950 border border-white/5 rounded-xl px-4 py-3 text-sm font-medium cursor-pointer text-zinc-300 hover:border-bronze-400/50 transition duration-300">
+                        <span class="selected-text truncate text-left">All Territories</span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-bronze-400 chevron-icon transition-transform duration-300"></i>
+                    </div>
+                    <!-- Options List -->
+                    <div class="options-list absolute top-[102%] left-0 right-0 bg-obsidian-950 border border-white/10 rounded-xl shadow-2xl opacity-0 scale-95 pointer-events-none transition-all duration-300 z-50 overflow-hidden">
+                        <div onclick="selectOption('dropdown-location', 'all', 'All Territories')" class="option-item px-4 py-3 text-sm text-zinc-400 hover:bg-bronze-400 hover:text-obsidian-950 text-left cursor-pointer transition font-medium">All Territories</div>
+                        <div onclick="selectOption('dropdown-location', 'ethiopia', 'Ethiopia Highlands')" class="option-item px-4 py-3 text-sm text-zinc-400 hover:bg-bronze-400 hover:text-obsidian-950 text-left cursor-pointer transition font-medium">Ethiopia Highlands</div>
+                        <div onclick="selectOption('dropdown-location', 'colombia', 'Colombia Andes')" class="option-item px-4 py-3 text-sm text-zinc-400 hover:bg-bronze-400 hover:text-obsidian-950 text-left cursor-pointer transition font-medium">Colombia Andes</div>
+                        <div onclick="selectOption('dropdown-location', 'yemen', 'Yemeni Terraces')" class="option-item px-4 py-3 text-sm text-zinc-400 hover:bg-bronze-400 hover:text-obsidian-950 text-left cursor-pointer transition font-medium">Yemeni Terraces</div>
+                    </div>
+                </div>
+
+                <!-- Custom Property Type Select Dropdown -->
+                <div class="relative custom-select" id="dropdown-type">
+                    <label class="block text-[9px] uppercase tracking-[0.2em] font-bold text-bronze-400/80 text-left mb-1.5 pl-1" id="label-type">Roast Level</label>
+                    <div onclick="toggleCustomSelect('dropdown-type')" class="flex justify-between items-center bg-obsidian-950 border border-white/5 rounded-xl px-4 py-3 text-sm font-medium cursor-pointer text-zinc-300 hover:border-bronze-400/50 transition duration-300">
+                        <span class="selected-text truncate text-left">All Profiles</span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-bronze-400 chevron-icon transition-transform duration-300"></i>
+                    </div>
+                    <!-- Options List -->
+                    <div class="options-list absolute top-[102%] left-0 right-0 bg-obsidian-950 border border-white/10 rounded-xl shadow-2xl opacity-0 scale-95 pointer-events-none transition-all duration-300 z-50 overflow-hidden">
+                        <div onclick="selectOption('dropdown-type', 'all', 'All Profiles')" class="option-item px-4 py-3 text-sm text-zinc-400 hover:bg-bronze-400 hover:text-obsidian-950 text-left cursor-pointer transition font-medium">All Profiles</div>
+                        <div onclick="selectOption('dropdown-type', 'Light', 'Light Roast (Fruit)')" class="option-item px-4 py-3 text-sm text-zinc-400 hover:bg-bronze-400 hover:text-obsidian-950 text-left cursor-pointer transition font-medium">Light Roast (Fruit)</div>
+                        <div onclick="selectOption('dropdown-type', 'Medium', 'Medium Roast (Caramel)')" class="option-item px-4 py-3 text-sm text-zinc-400 hover:bg-bronze-400 hover:text-obsidian-950 text-left cursor-pointer transition font-medium">Medium Roast (Caramel)</div>
+                        <div onclick="selectOption('dropdown-type', 'Dark', 'Dark Roast (Bold)')" class="option-item px-4 py-3 text-sm text-zinc-400 hover:bg-bronze-400 hover:text-obsidian-950 text-left cursor-pointer transition font-medium">Dark Roast (Bold)</div>
+                    </div>
+                </div>
+
+                <!-- Custom Status/Offer Select Dropdown -->
+                <div class="relative custom-select" id="dropdown-offer">
+                    <label class="block text-[9px] uppercase tracking-[0.2em] font-bold text-bronze-400/80 text-left mb-1.5 pl-1" id="label-offer">Brew Class</label>
+                    <div onclick="toggleCustomSelect('dropdown-offer')" class="flex justify-between items-center bg-obsidian-950 border border-white/5 rounded-xl px-4 py-3 text-sm font-medium cursor-pointer text-zinc-300 hover:border-bronze-400/50 transition duration-300">
+                        <span class="selected-text truncate text-left">Brew & Bean</span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-bronze-400 chevron-icon transition-transform duration-300"></i>
+                    </div>
+                    <!-- Options List -->
+                    <div class="options-list absolute top-[102%] left-0 right-0 bg-obsidian-950 border border-white/10 rounded-xl shadow-2xl opacity-0 scale-95 pointer-events-none transition-all duration-300 z-50 overflow-hidden">
+                        <div onclick="selectOption('dropdown-offer', 'all', 'Brew & Bean')" class="option-item px-4 py-3 text-sm text-zinc-400 hover:bg-bronze-400 hover:text-obsidian-950 text-left cursor-pointer transition font-medium">Brew & Bean</div>
+                        <div onclick="selectOption('dropdown-offer', 'Bean', 'Whole Bean Sacks')" class="option-item px-4 py-3 text-sm text-zinc-400 hover:bg-bronze-400 hover:text-obsidian-950 text-left cursor-pointer transition font-medium">Whole Bean Sacks</div>
+                        <div onclick="selectOption('dropdown-offer', 'Brew', 'Ready Beverages')" class="option-item px-4 py-3 text-sm text-zinc-400 hover:bg-bronze-400 hover:text-obsidian-950 text-left cursor-pointer transition font-medium">Ready Beverages</div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-5 md:pt-4">
+                    <button onclick="scrollToGrid()" class="w-full h-[46px] bg-gradient-to-r from-bronze-300 to-bronze-400 hover:from-bronze-400 hover:to-bronze-500 text-obsidian-950 font-bold rounded-xl text-xs uppercase tracking-widest shadow-lg transition-all duration-300 transform hover:scale-[1.03] active:scale-[0.98] flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-compass"></i>
+                        <span id="btn-discover">Discover Menu</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Elite Specialty Menu Showcase Section -->
+<section id="menu-catalog" class="py-24 px-6 max-w-7xl mx-auto reveal-node">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+        <div>
+            <span class="text-bronze-400 text-xs uppercase tracking-[0.25em] font-bold block mb-3" id="portfolio-subtitle">Curated Collection</span>
+            <h2 class="text-3xl md:text-5xl font-serif font-light text-white" id="portfolio-title">Sensory Roasting Menu</h2>
+        </div>
+
+        <!-- Custom Slide Filter Tabs -->
+        <div class="relative bg-obsidian-900 border border-white/5 p-1 rounded-full flex z-10 w-max self-start md:self-auto concept-tooltip" data-tooltip="[Filters automatically re-sort items instantly with zero loading delay]">
+            <!-- Sliding background pill -->
+            <div id="tab-pill" class="absolute top-1 bottom-1 left-1 bg-bronze-400 rounded-full transition-all duration-500" style="width: 80px;"></div>
+            
+            <button onclick="setGridTab('all', this)" class="relative z-10 px-6 py-2 rounded-full text-xs font-bold tracking-wider text-obsidian-950 transition-colors duration-300 font-sans" id="tab-all">All</button>
+            <button onclick="setGridTab('Bean', this)" class="relative z-10 px-6 py-2 rounded-full text-xs font-bold tracking-wider text-zinc-400 hover:text-white transition-colors duration-300 font-sans" id="tab-buy">Beans</button>
+            <button onclick="setGridTab('Brew', this)" class="relative z-10 px-6 py-2 rounded-full text-xs font-bold tracking-wider text-zinc-400 hover:text-white transition-colors duration-300 font-sans" id="tab-rent">Brews</button>
+        </div>
+    </div>
+
+    <!-- Active Grid System -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10" id="property-grid-container">
+        <!-- Catalog listings dynamically injected here with rich layouts -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="no-listings" class="hidden text-center py-20 bg-obsidian-900/40 rounded-3xl border border-white/5 mt-10">
+        <i class="fa-regular fa-folder-closed text-bronze-400/40 text-5xl mb-4"></i>
+        <h3 class="text-xl font-serif text-zinc-300 font-light mb-2" id="empty-title">No Menu Items Match</h3>
+        <p class="text-zinc-500 text-sm mb-6" id="empty-desc">Refine your filtration parameters above to view more premium sensory options.</p>
+        <button onclick="resetFiltersAndGrid()" class="px-6 py-2.5 rounded-full bg-bronze-400/10 hover:bg-bronze-400/20 text-bronze-400 border border-bronze-400/30 text-xs font-semibold uppercase tracking-wider transition-all duration-300">Reset Search</button>
+    </div>
+</section>
+
+<!-- Pillars of Distinction (Benefits) -->
+<section id="benefits" class="relative py-24 bg-obsidian-900 overflow-hidden reveal-node">
+    <div class="absolute right-0 bottom-0 w-80 h-80 bg-bronze-400/5 blur-[100px] rounded-full pointer-events-none"></div>
+    <div class="absolute left-0 top-0 w-80 h-80 bg-bronze-600/5 blur-[100px] rounded-full pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-20">
+            <span class="text-bronze-400 text-xs uppercase tracking-[0.25em] font-bold block mb-3" id="pillars-badge">Our Pillars</span>
+            <h2 class="text-3xl md:text-5xl font-serif font-light text-white" id="pillars-title">Sensory Mastery & Sourcing</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <!-- Card 1 -->
+            <div class="reveal-stagger-item group bg-obsidian-950/50 hover:bg-obsidian-950 border border-white/5 hover:border-bronze-400/30 p-10 rounded-3xl transition-all duration-500 shadow-xl flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-bronze-400/5 flex items-center justify-center text-bronze-400 text-xl border border-bronze-400/20 mb-8 transition-all duration-500 group-hover:scale-110 group-hover:bg-bronze-400 group-hover:text-obsidian-950 group-hover:shadow-[0_0_20px_rgba(199,146,94,0.4)]">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-semibold text-white mb-4" id="pillar1-title">Sovereign Sourcing</h3>
+                    <p class="text-zinc-400 text-sm font-light leading-relaxed mb-6" id="pillar1-desc">Direct relationship buying ensuring farmers receive up to 150% above fair-trade parameters for elite micro-lots.</p>
+                </div>
+                <span class="text-bronze-400/20 text-5xl font-serif italic text-right block select-none">I</span>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="reveal-stagger-item group bg-obsidian-950/50 hover:bg-obsidian-950 border border-white/5 hover:border-bronze-400/30 p-10 rounded-3xl transition-all duration-500 shadow-xl flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-bronze-400/5 flex items-center justify-center text-bronze-400 text-xl border border-bronze-400/20 mb-8 transition-all duration-500 group-hover:scale-110 group-hover:bg-bronze-400 group-hover:text-obsidian-950 group-hover:shadow-[0_0_20px_rgba(199,146,94,0.4)]">
+                        <i class="fa-solid fa-fire-burner"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-semibold text-white mb-4" id="pillar2-title">Precision Profiling</h3>
+                    <p class="text-zinc-400 text-sm font-light leading-relaxed mb-6" id="pillar2-desc">Roasting in custom custom fluid-bed setups, analyzing gas curves to optimize natural origin sweetness and brightness.</p>
+                </div>
+                <span class="text-bronze-400/20 text-5xl font-serif italic text-right block select-none">II</span>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="reveal-stagger-item group bg-obsidian-950/50 hover:bg-obsidian-950 border border-white/5 hover:border-bronze-400/30 p-10 rounded-3xl transition-all duration-500 shadow-xl flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-bronze-400/5 flex items-center justify-center text-bronze-400 text-xl border border-bronze-400/20 mb-8 transition-all duration-500 group-hover:scale-110 group-hover:bg-bronze-400 group-hover:text-obsidian-950 group-hover:shadow-[0_0_20px_rgba(199,146,94,0.4)]">
+                        <i class="fa-solid fa-vial"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-semibold text-white mb-4" id="pillar3-title">Water & Brew Science</h3>
+                    <p class="text-zinc-400 text-sm font-light leading-relaxed mb-6" id="pillar3-desc">Water remineralized to exact specification metrics, maximizing extraction chemistry and visual flavor clarity.</p>
+                </div>
+                <span class="text-bronze-400/20 text-5xl font-serif italic text-right block select-none">III</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Luxury Specialty Catering Calculator -->
+<section id="calculator" class="py-24 px-6 bg-obsidian-950 reveal-node">
+    <div class="max-w-5xl mx-auto bg-obsidian-900 rounded-3xl overflow-hidden border border-white/5 shadow-2xl relative">
+        <div class="absolute right-0 top-0 w-80 h-80 bg-bronze-400/5 blur-[90px] rounded-full pointer-events-none"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2">
+            <!-- Parameter Selection Panel -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/5">
+                <span class="text-bronze-400 text-xs uppercase tracking-widest font-bold block mb-2" id="calc-badge">Artisanal Planning</span>
+                <h2 class="text-3xl font-serif font-light text-white mb-8" id="calc-title">Specialty Event Calculator</h2>
+
+                <div class="space-y-8">
+                    <!-- Valuation Slider -->
+                    <div class="concept-tooltip" data-tooltip="[This slider dynamically adjusts values in real-time, boosting bookings]">
+                        <div class="flex justify-between items-center text-xs mb-3 font-semibold">
+                            <span class="text-zinc-400 uppercase tracking-wider" id="calc-label-valuation">Expected Guests</span>
+                            <span class="text-bronze-400 text-sm font-bold" id="label-val-valuation">150 Guests</span>
+                        </div>
+                        <input type="range" id="input-valuation" min="10" max="500" step="5" value="80" oninput="runFinancialModel()" class="accent-bronze-400 bg-zinc-800">
+                    </div>
+
+                    <!-- Down Payment Percentage -->
+                    <div class="concept-tooltip" data-tooltip="[We can customize the rates & categories to fit your actual studio packages]">
+                        <div class="flex justify-between items-center text-xs mb-3 font-semibold">
+                            <span class="text-zinc-400 uppercase tracking-wider" id="calc-label-equity">Barista Brew Stations</span>
+                            <span class="text-bronze-400 text-sm font-bold" id="label-val-equity">1 Station</span>
+                        </div>
+                        <input type="range" id="input-equity" min="1" max="4" step="1" value="1" oninput="runFinancialModel()" class="accent-bronze-400 bg-zinc-800">
+                    </div>
+
+                    <!-- Amortization Length -->
+                    <div>
+                        <div class="flex justify-between items-center text-xs mb-3 font-semibold">
+                            <span class="text-zinc-400 uppercase tracking-wider" id="calc-label-term">Service Duration</span>
+                            <span class="text-bronze-400 text-sm font-bold" id="label-val-term">3 Hours</span>
+                        </div>
+                        <input type="range" id="input-term" min="2" max="12" step="1" value="3" oninput="runFinancialModel()" class="accent-bronze-400 bg-zinc-800">
+                    </div>
+
+                    <!-- Interest Bracket -->
+                    <div>
+                        <div class="flex justify-between items-center text-xs mb-3 font-semibold">
+                            <span class="text-zinc-400 uppercase tracking-wider" id="calc-label-rate">Bakes & Pastry Catering</span>
+                            <span class="text-bronze-400 text-sm font-bold" id="label-val-rate">None</span>
+                        </div>
+                        <input type="range" id="input-rate" min="0" max="2" step="1" value="0" oninput="runFinancialModel()" class="accent-bronze-400 bg-zinc-800">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mathematical Modeling Output Screen -->
+            <div class="p-8 md:p-12 flex flex-col justify-between bg-obsidian-950/60 relative">
+                <div>
+                    <h3 class="text-sm uppercase tracking-wider text-zinc-400 font-semibold mb-2" id="calc-output-title">Estimated Catering Rate</h3>
+                    <p class="text-zinc-500 text-xs" id="calc-output-subtitle">General pricing projection parameters for private bar hire.</p>
+
+                    <div class="my-10 select-none">
+                        <span class="text-6xl md:text-7xl font-serif font-light text-bronze-300 tracking-tight" id="calc-monthly">€1,452</span>
+                        <span class="text-zinc-500 text-sm tracking-widest block mt-2" id="calc-monthly-sub">/ Total Cost</span>
+                    </div>
+
+                    <!-- Breakdown table -->
+                    <div class="space-y-4 border-t border-white/5 pt-8 text-xs">
+                        <div class="flex justify-between items-center">
+                            <span class="text-zinc-400 uppercase tracking-wider font-semibold" id="calc-detail-principal">Base Station & Setup Cost</span>
+                            <span class="font-bold text-white text-sm" id="calc-val-principal">€280</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-zinc-400 uppercase tracking-wider font-semibold" id="calc-detail-equity">Estimated Cups Crafted</span>
+                            <span class="font-bold text-white text-sm" id="calc-val-equity">€70</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12">
+                    <button onclick="requestFinancialPreQualify()" class="w-full py-4 bg-gradient-to-r from-bronze-300 to-bronze-400 hover:from-bronze-400 hover:to-bronze-500 text-obsidian-950 font-bold rounded-xl text-xs uppercase tracking-widest transition-all duration-300 shadow-xl flex items-center justify-center gap-2 transform active:scale-95 hover:scale-[1.01] concept-tooltip" data-tooltip="[Instantly transfers calculator values directly into the contact form below]">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span id="calc-btn-apply">Plan Event Setup</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Bespoke Consultation Hub & Message Router -->
+<section id="contact" class="py-24 px-6 max-w-7xl mx-auto reveal-node">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+        
+        <!-- Interactive Information Sidebar -->
+        <div class="lg:col-span-5 flex flex-col justify-between">
+            <div>
+                <span class="text-bronze-400 text-xs uppercase tracking-[0.25em] font-bold block mb-3" id="consult-badge">Consultation Booking</span>
+                <h2 class="text-3xl md:text-5xl font-serif font-light text-white mb-8 leading-tight" id="consult-title">Private Roast Alignment</h2>
+                <p class="text-zinc-400 font-light text-sm md:text-base leading-relaxed mb-10" id="consult-subtitle">
+                    Inquire about custom roast profile batches, reserve premium catering configurations, or connect directly with our head roaster.
+                </p>
+
+                <!-- High End Link Placeholders -->
+                <div class="space-y-8">
+                    <!-- WhatsApp -->
+                    <div class="flex items-start gap-4 group">
+                        <div class="w-10 h-10 rounded-xl bg-bronze-400/5 border border-bronze-400/20 text-bronze-400 flex items-center justify-center transition-all duration-300 group-hover:bg-bronze-400 group-hover:text-obsidian-950 shadow-md">
+                            <i class="fa-solid fa-phone-volume"></i>
+                        </div>
+                        <div>
+                            <span class="text-[9px] uppercase tracking-[0.2em] font-bold text-zinc-500 block mb-0.5">Instant Correspondence</span>
+                            <a href="#" target="_blank" class="concept-tooltip text-white font-medium hover:text-bronze-300 transition-all duration-300" data-tooltip="[This link will open a direct WhatsApp chat window to your phone]">+000 00 000 0000</a>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="flex items-start gap-4 group">
+                        <div class="w-10 h-10 rounded-xl bg-bronze-400/5 border border-bronze-400/20 text-bronze-400 flex items-center justify-center transition-all duration-300 group-hover:bg-bronze-400 group-hover:text-obsidian-950 shadow-md">
+                            <i class="fa-regular fa-envelope"></i>
+                        </div>
+                        <div>
+                            <span class="text-[9px] uppercase tracking-[0.2em] font-bold text-zinc-500 block mb-0.5">Secure Documentations</span>
+                            <a href="mailto:info@aura.com" class="concept-tooltip text-white font-medium hover:text-bronze-300 transition-all duration-300" data-tooltip="[This link will open email clients to write directly to your domain]">info@yourcafedomain.com</a>
+                        </div>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="flex items-start gap-4 group">
+                        <div class="w-10 h-10 rounded-xl bg-bronze-400/5 border border-bronze-400/20 text-bronze-400 flex items-center justify-center transition-all duration-300 group-hover:bg-bronze-400 group-hover:text-obsidian-950 shadow-md">
+                            <i class="fa-solid fa-hotel"></i>
+                        </div>
+                        <div>
+                            <span class="text-[9px] uppercase tracking-[0.2em] font-bold text-zinc-500 block mb-0.5">Flagship Studio</span>
+                            <span class="text-white font-medium block concept-tooltip" data-tooltip="[Clicking this will route customers straight to your Google Maps pin link]">Your Flagship Studio Location Address</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conceptual Visual Hook -->
+            <div class="mt-12 p-6 bg-obsidian-900 border border-bronze-400/15 rounded-2xl flex items-center gap-4">
+                <i class="fa-brands fa-instagram text-2xl text-rose-400"></i>
+                <p class="text-xs text-zinc-400 leading-relaxed font-light">
+                    <span id="contact-insta-hook">Follow us on social networks where we publish cinematic, premium video reels of every single-origin harvest.</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Fully Styled Direct Lead WhatsApp Generation Module -->
+        <div class="lg:col-span-7 bg-obsidian-900 border border-white/5 rounded-3xl p-8 md:p-10 shadow-2xl relative">
+            <h3 class="text-2xl font-serif font-light text-white mb-2" id="form-title">Format Private Inquiry</h3>
+            <p class="text-zinc-400 text-xs font-light mb-8" id="form-desc">Completing your configuration details automatically structures a high-conversion transactional draft routed instantly to our desks.</p>
+
+            <div class="space-y-6 text-left">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-[0.2em] font-bold text-zinc-400 mb-2 pl-1" id="form-label-name">Full Name</label>
+                        <input type="text" id="input-name" placeholder="E.g. Sterling Hunter" class="w-full bg-obsidian-950 border border-white/5 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-bronze-400 text-white transition-all duration-300 font-medium">
+                    </div>
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-[0.2em] font-bold text-zinc-400 mb-2 pl-1" id="form-label-objective">Primary Target</label>
+                        <input type="text" id="input-objective" placeholder="E.g. Catering Mobile Bar Hire" class="w-full bg-obsidian-950 border border-white/5 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-bronze-400 text-white transition-all duration-300 font-medium animate-pulse border-bronze-400/40">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-[0.2em] font-bold text-zinc-400 mb-2 pl-1" id="form-label-budget">Event Scale / Volume</label>
+                        <input type="text" id="input-budget" placeholder="E.g. 100 Guests" class="w-full bg-obsidian-950 border border-white/5 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-bronze-400 text-white transition-all duration-300 font-medium">
+                    </div>
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-[0.2em] font-bold text-zinc-400 mb-2 pl-1" id="form-label-neighborhood">Target Location</label>
+                        <input type="text" id="input-neighborhood" placeholder="E.g. Core Downtown Center" class="w-full bg-obsidian-950 border border-white/5 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-bronze-400 text-white transition-all duration-300 font-medium">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[9px] uppercase tracking-[0.2em] font-bold text-zinc-400 mb-2 pl-1" id="form-label-details">Sensory Preferences</label>
+                    <textarea id="input-details" rows="3" placeholder="E.g. Pour-over bar showcasing clean washed Ethiopian origins, paired with organic pistachio pastries..." class="w-full bg-obsidian-950 border border-white/5 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-bronze-400 text-white transition-all duration-300 font-medium"></textarea>
+                </div>
+
+                <div class="pt-4">
+                    <button onclick="transmitLeadToWhatsApp()" class="w-full h-14 bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold rounded-xl text-xs uppercase tracking-widest shadow-xl transition-all duration-300 transform active:scale-95 flex items-center justify-center gap-3 concept-tooltip" data-tooltip="[This gathers all inputs and opens WhatsApp securely to send the completed draft to you]">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span id="form-btn-submit">Dispatch Inquiry via WhatsApp</span>
+                    </button>
+                    <p class="text-[9px] text-center text-zinc-500 mt-3 tracking-wider font-medium" id="form-encryption">DIRECT DATA ROUTING TO YOUR ENCRYPTED INSTANT MOBILE WHATSAPP ENDPOINT.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Luxury Minimalist Footer -->
+<footer class="bg-obsidian-950 text-white pt-20 pb-8 border-t border-white/5 px-6 relative z-10">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
+        
+        <!-- Brand Segment -->
+        <div class="md:col-span-5 space-y-6">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-bronze-600 to-bronze-400 flex items-center justify-center">
+                    <span class="font-serif font-bold text-obsidian-950 text-sm">A</span>
+                </div>
+                <div>
+                    <span class="text-base font-serif font-bold tracking-widest text-white block">AURA</span>
+                    <span class="text-[8px] uppercase tracking-[0.3em] text-bronze-300 block -mt-1">Specialty Roasters</span>
+                </div>
+            </div>
+            <p class="text-zinc-500 text-xs font-light leading-relaxed max-w-sm" id="footer-desc">
+                Servicing boutique coffee lovers, sustainable roasting profiles, and high-end event catering requests with extreme sensory focus.
+            </p>
+        </div>
+
+        <!-- Sitemap Quick Routing -->
+        <div class="md:col-span-4 space-y-4">
+            <h4 class="text-xs uppercase tracking-[0.2em] font-bold text-bronze-400" id="footer-links-title">Operational Map</h4>
+            <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-xs text-zinc-400 font-medium">
+                <a href="#menu-catalog" class="hover:text-white transition duration-300">Sensory Menu</a>
+                <a href="#benefits" class="hover:text-white transition duration-300">Our Pillars</a>
+                <a href="#calculator" class="hover:text-white transition duration-300">Catering Tools</a>
+                <a href="#contact" class="hover:text-white transition duration-300">Private Booking</a>
+            </div>
+        </div>
+
+        <!-- Professional Office Hours -->
+        <div class="md:col-span-3 space-y-4">
+            <h4 class="text-xs uppercase tracking-[0.2em] font-bold text-bronze-400" id="footer-hours-title">Client Access</h4>
+            <p class="text-xs text-zinc-400 font-light leading-relaxed mb-2" id="footer-hours-desc">
+                Our roastery studio and packaging counters are open daily for retail pickup and tastings.
+            </p>
+            <p class="text-xs text-bronze-300 font-semibold tracking-wider">
+                <i class="fa-solid fa-clock mr-1.5 text-bronze-400 animate-pulse"></i> Mon - Sun: 08:00 - 21:00
+            </p>
+        </div>
+    </div>
+
+    <!-- Legal Segment -->
+    <div class="max-w-7xl mx-auto border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] text-zinc-500 tracking-wider">
+        <p>&copy; 2026 AURA Specialty Coffee Roasters. All proprietary concepts reserved.</p>
+        <p class="flex items-center gap-1.5 uppercase font-bold text-zinc-400">
+            <span>Engineering partner</span>
+            <i class="fa-solid fa-circle-nodes text-bronze-400 animate-spin" style="animation-duration: 4s;"></i>
+            <span class="text-bronze-400 select-none">Web Architecture Team</span>
+        </p>
+    </div>
+</footer>
+
+<!-- Luxury Custom Toast Notifications -->
+<div id="lux-toast" class="fixed bottom-6 right-6 z-50 glass-panel text-white border border-bronze-400/40 px-5 py-4 rounded-2xl shadow-2xl flex items-center gap-3.5 transition-all duration-500 transform translate-y-32 opacity-0">
+    <div class="w-7 h-7 rounded-full bg-bronze-400/10 flex items-center justify-center border border-bronze-400/40">
+        <i class="fa-solid fa-circle-check text-bronze-400 text-sm"></i>
+    </div>
+    <span id="lux-toast-msg" class="text-xs font-semibold tracking-wider">Project values aligned!</span>
+</div>
+
+<script>
+    // Complete Bilingual Multi-market Translation Engine
+    const library = {
+        en: {
+            "nav-tagline": "Specialty Roasters",
+            "nav-link-catalog": "Sensory Menu",
+            "nav-link-pillars": "Sourcing Pillars",
+            "nav-link-calculator": "Event Planner",
+            "nav-link-reserve": "Private Booking",
+            "mobile-link-catalog": "Sensory Menu",
+            "mobile-link-pillars": "Sourcing Pillars",
+            "mobile-link-calculator": "Event Planner",
+            "mobile-link-reserve": "Private Booking",
+            "hero-social-label": "Follow our sensory roasting journeys on Instagram",
+            "hero-title-1": "Pouring Artistry of",
+            "hero-title-2": "Sensory Excellence",
+            "hero-subtitle": "A curated menu of micro-lot specialty beans, hand-selected organic origins, and artisanal pastries baked fresh inside our flagship espresso studio.",
+            "label-location": "Bean Origin",
+            "label-type": "Roast Level",
+            "label-offer": "Brew Class",
+            "btn-discover": "Discover Menu",
+            "portfolio-subtitle": "Curated Collection",
+            "portfolio-title": "Sensory Roasting Menu",
+            "tab-all": "All",
+            "tab-buy": "Beans",
+            "tab-rent": "Brews",
+            "empty-title": "No Menu Items Match",
+            "empty-desc": "Refine your filtration parameters above to view more premium sensory options.",
+            "pillars-badge": "Our Pillars",
+            "pillars-title": "Sensory Mastery & Sourcing",
+            "pillar1-title": "Sovereign Sourcing",
+            "pillar1-desc": "Direct relationship buying ensuring farmers receive up to 150% above fair-trade parameters for elite micro-lots.",
+            "pillar2-title": "Precision Profiling",
+            "pillar2-desc": "Roasting in custom fluid-bed setups, analyzing gas curves to optimize natural origin sweetness and brightness.",
+            "pillar3-title": "Water & Brew Science",
+            "pillar3-desc": "Water remineralized to exact specification metrics, maximizing extraction chemistry and visual flavor clarity.",
+            "calc-badge": "Artisanal Planning",
+            "calc-title": "Specialty Event Calculator",
+            "calc-label-valuation": "Expected Guests",
+            "calc-label-equity": "Barista Brew Stations",
+            "calc-label-term": "Service Duration",
+            "calc-label-rate": "Bakes & Pastry Catering",
+            "calc-output-title": "Estimated Catering Rate",
+            "calc-output-subtitle": "General pricing projection parameters for private bar hire.",
+            "calc-monthly-sub": "/ Total Cost",
+            "calc-detail-principal": "Base Station & Setup Cost",
+            "calc-detail-equity": "Estimated Cups Crafted",
+            "calc-btn-apply": "Plan Event Setup",
+            "consult-badge": "Consultation Booking",
+            "consult-title": "Private Roast Alignment",
+            "consult-subtitle": "Inquire about custom roast profile batches, reserve premium catering configurations, or connect directly with our head roaster.",
+            "contact-insta-hook": "Follow us on social networks where we publish cinematic, premium video reels of every single-origin harvest.",
+            "form-title": "Format Private Inquiry",
+            "form-desc": "Completing your configuration details automatically structures a high-conversion transactional draft routed instantly to our desks.",
+            "form-label-name": "Full Name",
+            "form-label-objective": "Primary Target",
+            "form-label-budget": "Event Scale / Volume",
+            "form-label-neighborhood": "Target Location",
+            "form-label-details": "Sensory Preferences",
+            "form-btn-submit": "Dispatch Inquiry via WhatsApp",
+            "form-encryption": "DIRECT DATA ROUTING TO YOUR ENCRYPTED INSTANT MOBILE WHATSAPP ENDPOINT.",
+            "footer-desc": "Servicing boutique coffee lovers, sustainable roasting profiles, and high-end event catering requests with extreme sensory focus.",
+            "footer-links-title": "Operational Map",
+            "footer-hours-title": "Client Access",
+            "footer-hours-desc": "Our roastery studio and packaging counters are open daily for retail pickup and tastings."
+        },
+        al: {
+            "nav-tagline": "Pjekës Speciale",
+            "nav-link-catalog": "Menuja Sensorike",
+            "nav-link-pillars": "Shtylla Burimore",
+            "nav-link-calculator": "Planifikuesi",
+            "nav-link-reserve": "Rezervim Privat",
+            "mobile-link-catalog": "Menuja Sensorike",
+            "mobile-link-pillars": "Shtylla Burimore",
+            "mobile-link-calculator": "Planifikuesi",
+            "mobile-link-reserve": "Rezervim Privat",
+            "hero-social-label": "Ndiqni rrugëtimet tona sensorike të pjekjes në Instagram",
+            "hero-title-1": "Krijojmë Shije të",
+            "hero-title-2": "Ekselencës Sensorike",
+            "hero-subtitle": "Një menu e kuruar e kokrrave të kafesë speciale, origjinave organike të zgjedhura me dorë dhe ëmbëlsirave artizanale të pjekura në studion tonë.",
+            "label-location": "Origjina e Kafesë",
+            "label-type": "Niveli i Pjekjes",
+            "label-offer": "Klasa e Brew",
+            "btn-discover": "Zbuloni Menunë",
+            "portfolio-subtitle": "Koleksioni i Kuruar",
+            "portfolio-title": "Menuja Sensorike e Pjekjes",
+            "tab-all": "Të Gjitha",
+            "tab-buy": "Kokrra",
+            "tab-rent": "Pije",
+            "empty-title": "Nuk u Gjet asnjë Shije",
+            "empty-desc": "Përshtatni parametrat e filtrimit më lart për të parë më shumë opsione sensorike.",
+            "pillars-badge": "Shtylla tona",
+            "pillars-title": "Zotërim Sensorik & Burim",
+            "pillar1-title": "Burim Sovran",
+            "pillar1-desc": "Blerje e drejtpërdrejtë që siguron që fermerët të marrin deri në 150% mbi tregtinë e ndershme.",
+            "pillar2-title": "Profilizim i Saktë",
+            "pillar2-desc": "Pjekje në profile unike, duke analizuar lakoret e gazit për të optimizuar ëmbëlsinë natyrale.",
+            "pillar3-title": "Shkenca e Ujit & Brew",
+            "pillar3-desc": "Ujë i rimineralizuar sipas specifikave të sakta, duke maksimizuar kiminë e ekstraktimit.",
+            "calc-badge": "Planifikim Artizanal",
+            "calc-title": "Kalkulatori i Catering-ut",
+            "calc-label-valuation": "Të ftuar të Pritur",
+            "calc-label-equity": "Stacione Barista",
+            "calc-label-term": "Kohëzgjatja e Shërbimit",
+            "calc-label-rate": "Katering Ëmbëlsirash",
+            "calc-output-title": "Tarifa e Vlerësuar e Kateringut",
+            "calc-output-subtitle": "Parametrat e parashikuar të përgjithshëm të çmimeve për qira private.",
+            "calc-monthly-sub": "/ Kostoja Totale",
+            "calc-detail-principal": "Kostoja Bazë e Stacionit",
+            "calc-detail-equity": "Kupa të Vlerësuara",
+            "calc-btn-apply": "Planifikoni Setup-in",
+            "consult-badge": "Rezervimi i Konsulencës",
+            "consult-title": "Përshtatje Private e Pjekjes",
+            "consult-subtitle": "Kërkoni batch pjekjeje të personalizuar, rezervoni catering premium ose lidhuni direkt me kryepjekësin tonë.",
+            "contact-insta-hook": "Na ndiqni në rrjetet tona sociale ku publikojmë video prezantime kinematografike të çdo vjeljeje me origjinë të vetme.",
+            "form-title": "Formato Kërkesën Private",
+            "form-desc": "Plotësimi i detajeve të konfigurimit strukturon automatikisht një kërkesë transaksionale të gatshme menjëherë për ne.",
+            "form-label-name": "Emri dhe Mbiemri",
+            "form-label-objective": "Synimi Kryesor",
+            "form-label-budget": "Shkalla / Vëllimi",
+            "form-label-neighborhood": "Vendndodhja e Synuar",
+            "form-label-details": "Preferencat Sensorike",
+            "form-btn-submit": "Dërgo Kërkesën në WhatsApp",
+            "form-encryption": "DREJTIMI I DREJTPËRDREJTË I T TË DHËNAVE NË WHATSAPP-IN TONË T TË SIGURUAR.",
+            "footer-desc": "Duke u shërbyer dashuruesve të kafesë speciale, profileve të pjekjes dhe kërkesave të cateringut me diskretesë të plotë.",
+            "footer-links-title": "Harta Operacionale",
+            "footer-hours-title": "Aksesi i Klientit",
+            "footer-hours-desc": "Studio jonë e pjekjes dhe sportelet e paketimit janë të hapura çdo dritë për blerje me pakicë."
+        }
+    };
+
+    // State parameters
+    let currentLanguage = 'en';
+    let currentGridFilter = 'all';
+
+    // Selections cache
+    let filterValues = {
+        location: 'all',
+        type: 'all',
+        offer: 'all'
+    };
+
+    // Premium Cafe Coffee & Treats Menu
+    const portfolioListings = [
+        {
+            id: 1,
+            title_en: "Micro-Lot No. 12: Emerald Geisha",
+            title_al: "Micro-Lot No. 12: Emerald Geisha",
+            location_en: "Ethiopia Highlands",
+            location_al: "Ethiopia Highlands",
+            type: "Light",
+            offer: "Bean",
+            price: 45,
+            area: 250, // gram sack size
+            beds: "Washed", // processing method
+            baths: "Jasmine / Peach", // notes
+            img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80",
+            badges_en: ["Bergamot Notes", "Limited Sacks", "Geisha Specimen"],
+            badges_al: ["Notat Bergamot", "Thasë të Kufizuar", "Specimen Geisha"]
+        },
+        {
+            id: 2,
+            title_en: "Sovereign Cold Drip (24h Infusion)",
+            title_al: "Sovereign Cold Drip (Infuzion 24h)",
+            location_en: "Yemeni Terraces",
+            location_al: "Yemeni Terraces",
+            type: "Medium",
+            offer: "Brew",
+            price: 7.5,
+            area: 300, // ml serving size
+            beds: "Slow Bar",
+            baths: "Rich Cocoa / Fig",
+            img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=80",
+            badges_en: ["Triple Remineralized", "Ice-Water Extraction", "Low Acidity"],
+            badges_al: ["Triple Remineralizuar", "Ekstraktim me Akull", "Aciditet i Ulët"]
+        },
+        {
+            id: 3,
+            title_en: "The Craft Flat White",
+            title_al: "The Craft Flat White",
+            location_en: "Colombia Andes",
+            location_al: "Colombia Andes",
+            type: "Medium",
+            offer: "Brew",
+            price: 4.8,
+            area: 180,
+            beds: "Espresso",
+            baths: "Sweet Caramel / Hazelnut",
+            img: "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=80",
+            badges_en: ["Organic Lactose-Free", "Double Espresso Shot", "Bespoke Art"],
+            badges_al: ["Organike pa Laktozë", "Dozë e Dyfishtë", "Art i Personalizuar"]
+        },
+        {
+            id: 4,
+            title_en: "Ancestral Yemen Mokha Sharqi",
+            title_al: "Kafe Origjinale Yemen Mokha Sharqi",
+            location_en: "Yemeni Terraces",
+            location_al: "Yemeni Terraces",
+            type: "Dark",
+            offer: "Bean",
+            price: 52,
+            area: 250,
+            beds: "Natural Sun-Dried",
+            baths: "Spiced Cocoa / Cardamom",
+            img: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=800&q=80",
+            badges_en: ["Ancestral Seedlings", "Direct Farmer Trade", "Intense Body"],
+            badges_al: ["Mbjellje Ancestrale", "Blerje e Drejtpërdrejtë", "Trup i Plotë"]
+        },
+        {
+            id: 5,
+            title_en: "Flaky Pistachio Frangipane Tart",
+            title_al: "Flaky Pistachio Frangipane Tart",
+            location_en: "Colombia Andes", // using region tag to pair up
+            location_al: "Colombia Andes",
+            type: "Medium",
+            offer: "Brew", // classified as brewed ready snack item
+            price: 6.5,
+            area: 120,
+            beds: "Bakery",
+            baths: "Roasted Sicilian Nut",
+            img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80",
+            badges_en: ["In-House Baked", "French Butter Base", "Salted Brine"],
+            badges_al: ["Pjekur në Studion Tonë", "Gjalpë Francez", "Kripë deti"]
+        },
+        {
+            id: 6,
+            title_en: "Warm Cardamom-Rose Croissant",
+            title_al: "Warm Cardamom-Rose Croissant",
+            location_en: "Ethiopia Highlands",
+            location_al: "Ethiopia Highlands",
+            type: "Light",
+            offer: "Brew",
+            price: 5.0,
+            area: 110,
+            beds: "Bakery",
+            baths: "Rose-Water Infusion / Cardamom",
+            img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80",
+            badges_en: ["Aromatic Spices", "Multi-layered Flake", "Organic Honey"],
+            badges_al: ["Erëza Aromatike", "Mbi 80 Shtresa", "Mjaltë Organik"]
+        }
+    ];
+
+    // Initialization lifecycle on window load
+    window.onload = function() {
+        renderBespokeGrid();
+        initializeScrollObserver();
+        runFinancialModel();
+        
+        // Setup initial range fill colors
+        document.querySelectorAll('input[type="range"]').forEach(slider => {
+            updateRangeFill(slider);
+        });
+    };
+
+    // Global Language Toggle Logic
+    function setLanguage(lang) {
+        currentLanguage = lang;
+        
+        document.getElementById('lang-en').className = lang === 'en' ? 'px-3 py-1 rounded-full text-[10px] font-bold tracking-wider transition-all duration-300 bg-bronze-400 text-obsidian-950' : 'px-3 py-1 rounded-full text-[10px] font-bold tracking-wider transition-all duration-300 text-zinc-400';
+        document.getElementById('lang-al').className = lang === 'al' ? 'px-3 py-1 rounded-full text-[10px] font-bold tracking-wider transition-all duration-300 bg-bronze-400 text-obsidian-950' : 'px-3 py-1 rounded-full text-[10px] font-bold tracking-wider transition-all duration-300 text-zinc-400';
+
+        document.querySelectorAll('[id]').forEach(el => {
+            const key = el.id;
+            if (library[lang][key]) {
+                el.innerText = library[lang][key];
+            }
+        });
+
+        // Update inputs placeholder tags
+        if(lang === 'al') {
+            document.getElementById('input-name').placeholder = "P.sh. Sterling Hunter";
+            document.getElementById('input-objective').placeholder = "P.sh. Shërbim Katering Mobile Bar";
+            document.getElementById('input-budget').placeholder = "P.sh. 100 të Ftuar";
+            document.getElementById('input-neighborhood').placeholder = "P.sh. Qendra e Tiranës";
+            document.getElementById('input-details').placeholder = "P.sh. Bar pour-over me origjina nga Etiopia, shoqëruar me ëmbëlsira me fëstëk organike...";
+        } else {
+            document.getElementById('input-name').placeholder = "E.g. Sterling Hunter";
+            document.getElementById('input-objective').placeholder = "E.g. Catering Mobile Bar Hire";
+            document.getElementById('input-budget').placeholder = "E.g. 100 Guests";
+            document.getElementById('input-neighborhood').placeholder = "E.g. Tirana Core Center";
+            document.getElementById('input-details').placeholder = "E.g. Pour-over bar showcasing clean washed Ethiopian origins, paired with organic pistachio pastries...";
+        }
+
+        renderBespokeGrid();
+        runFinancialModel();
+        triggerToastNotification(lang === 'en' ? "Language toggled successfully" : "Gjuha u ndryshua me sukses");
+    }
+
+    // Toggle Custom Dropdowns
+    function toggleCustomSelect(id) {
+        // Close any other open dropdowns first
+        document.querySelectorAll('.custom-select').forEach(sel => {
+            if (sel.id !== id) {
+                sel.classList.remove('custom-select-active');
+            }
+        });
+        document.getElementById(id).classList.toggle('custom-select-active');
+    }
+
+    // Capture dropdown updates and execute filtration pipeline
+    function selectOption(dropdownId, value, text) {
+        const dropdown = document.getElementById(dropdownId);
+        dropdown.querySelector('.selected-text').innerText = text;
+        dropdown.classList.remove('custom-select-active');
+
+        // Cache the updated selection state
+        if (dropdownId === 'dropdown-location') filterValues.location = value;
+        if (dropdownId === 'dropdown-type') filterValues.type = value;
+        if (dropdownId === 'dropdown-offer') filterValues.offer = value;
+
+        renderBespokeGrid();
+    }
+
+    // Close dropdowns on outside clicks
+    window.addEventListener('click', function(e) {
+        if (!e.target.closest('.custom-select')) {
+            document.querySelectorAll('.custom-select').forEach(sel => {
+                sel.classList.remove('custom-select-active');
+            });
+        }
+    });
+
+    // Custom Sliding Tab Selection
+    function setGridTab(status, element) {
+        currentGridFilter = status;
+
+        // Position pill dynamically
+        const pill = document.getElementById('tab-pill');
+        pill.style.width = `${element.offsetWidth}px`;
+        pill.style.left = `${element.offsetLeft}px`;
+
+        // Update tab styling
+        const buttons = [document.getElementById('tab-all'), document.getElementById('tab-buy'), document.getElementById('tab-rent')];
+        buttons.forEach(btn => {
+            if (btn === element) {
+                btn.className = "relative z-10 px-6 py-2 rounded-full text-xs font-bold tracking-wider text-obsidian-950 transition-colors duration-300 font-sans";
+            } else {
+                btn.className = "relative z-10 px-6 py-2 rounded-full text-xs font-bold tracking-wider text-zinc-400 hover:text-white transition-colors duration-300 font-sans";
+            }
+        });
+
+        renderBespokeGrid();
+    }
+
+    // Dynamically styles progress backgrounds for range sliders
+    function updateRangeFill(slider) {
+        const percentage = (slider.value - slider.min) / (slider.max - slider.min) * 100;
+        slider.style.background = `linear-gradient(to right, #C7925E 0%, #C7925E ${percentage}%, #27272A ${percentage}%, #27272A 100%)`;
+    }
+
+    // Advanced dynamic catering calculations
+    function runFinancialModel() {
+        const guests = parseFloat(document.getElementById('input-valuation').value);
+        const stations = parseFloat(document.getElementById('input-equity').value);
+        const durationHours = parseInt(document.getElementById('input-term').value);
+        const pastryTierIndex = parseInt(document.getElementById('input-rate').value);
+
+        // Update Slider backgrounds
+        document.querySelectorAll('input[type="range"]').forEach(slider => {
+            updateRangeFill(slider);
+        });
+
+        // Label formatting text updates
+        document.getElementById('label-val-valuation').innerText = `${guests} Guests`;
+        document.getElementById('label-val-equity').innerText = `${stations} Station${stations > 1 ? 's' : ''}`;
+        document.getElementById('label-val-term').innerText = currentLanguage === 'en' ? `${durationHours} Hours` : `${durationHours} Orë`;
+
+        let pastryLabel = 'None';
+        let pastryCostPerGuest = 0;
+        if (pastryTierIndex === 1) {
+            pastryLabel = currentLanguage === 'en' ? 'Standard Bakery' : 'Ëmbëlsira Standard';
+            pastryCostPerGuest = 4;
+        } else if (pastryTierIndex === 2) {
+            pastryLabel = currentLanguage === 'en' ? 'Premium Artisan Patisserie' : 'Patisserie Artizanale Elitë';
+            pastryCostPerGuest = 8;
+        }
+        document.getElementById('label-val-rate').innerText = pastryLabel;
+
+        // Catering pricing algorithms
+        const setupBaseCost = stations * 150; // €150 base setup fee per station
+        const serviceRatePerHour = durationHours * 50 * stations; // €50 per hour per station
+        
+        // Dynamic cup usage projection (usually 1.5 cups per guest)
+        const projectedCupsCount = Math.round(guests * 1.5);
+        const beverageVolumeCost = projectedCupsCount * 3.5; // €3.5 per cup consumed
+        const pastryVolumeCost = guests * pastryCostPerGuest;
+
+        const totalCateringCost = setupBaseCost + serviceRatePerHour + beverageVolumeCost + pastryVolumeCost;
+
+        // Output formatting edits
+        document.getElementById('calc-monthly').innerText = '€' + Math.round(totalCateringCost).toLocaleString();
+        document.getElementById('calc-val-principal').innerText = '€' + Math.round(setupBaseCost + serviceRatePerHour).toLocaleString();
+        document.getElementById('calc-val-equity').innerText = projectedCupsCount.toString();
+    }
+
+    // Prefills form fields when event pre-qualification is initiated
+    function requestFinancialPreQualify() {
+        const guests = document.getElementById('input-valuation').value;
+        const durationHours = document.getElementById('input-term').value;
+        const estimatedQuote = document.getElementById('calc-monthly').innerText;
+
+        document.getElementById('input-objective').value = currentLanguage === 'en' ? "Private Catering Booking" : "Rezervim Kateringu Privat";
+        document.getElementById('input-budget').value = `${guests} Guests / ${durationHours} Hours`;
+        document.getElementById('input-neighborhood').value = currentLanguage === 'en' ? "Global / Corporate Space" : "Zonë Korporative / Globale";
+
+        const textEn = `Requesting tailored mobile coffee station hire for ${guests} guests over a service duration of ${durationHours} hours. Total projected cost is estimated around ${estimatedQuote}.`;
+        const textAl = `Kërkoj strukturuar bar katering kafeje për ${guests} të ftuar për një afat prej ${durationHours} orësh. Kostoja totale e parashikuar është rreth ${estimatedQuote}.`;
+
+        document.getElementById('input-details').value = currentLanguage === 'en' ? textEn : textAl;
+
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        triggerToastNotification(currentLanguage === 'en' ? "Catering parameters mapped to consultation form!" : "Parametrat u futën në formën e kontaktit!");
+    }
+
+    // Prefills form based on specific grid card listings
+    function initiateListingInquiry(id) {
+        const asset = portfolioListings.find(p => p.id === id);
+        if (!asset) return;
+
+        const title = currentLanguage === 'en' ? asset.title_en : asset.title_al;
+        const loc = currentLanguage === 'en' ? asset.location_en : asset.location_al;
+
+        document.getElementById('input-objective').value = currentLanguage === 'en' ? `Order: ${asset.beds}` : `Kërkesë: ${asset.beds}`;
+        document.getElementById('input-budget').value = asset.offer === 'Brew' ? `€${asset.price.toLocaleString()}/serv` : `€${asset.price.toLocaleString()}/bag`;
+        document.getElementById('input-neighborhood').value = loc;
+
+        const textEn = `Hello, I saw your premium specialty option "${title}" from ${loc}. I would like to arrange a direct reserve and pickup/delivery allocation.`;
+        const textAl = `Përshëndetje, pashë opsionin tuaj ekskluziv "${title}" nga ${loc}. Dëshiroj të rezervoj dhe të organizojmë dërgimin e saj.`;
+
+        document.getElementById('input-details').value = currentLanguage === 'en' ? textEn : textAl;
+
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        triggerToastNotification(currentLanguage === 'en' ? "Menu credentials pre-formatted below!" : "Të dhënat e menusë u plotësuan më poshtë!");
+    }
+
+    // Generates completely customizable lead templates and opens WhatsApp instantly
+    function transmitLeadToWhatsApp() {
+        const name = document.getElementById('input-name').value || "Sovereign Partner";
+        const objective = document.getElementById('input-objective').value || "Catering Service Booking";
+        const scale = document.getElementById('input-budget').value || "Flex Scale";
+        const zone = document.getElementById('input-neighborhood').value || "Premium Location Focus";
+        const details = document.getElementById('input-details').value || "Awaiting roasting alignments brief.";
+
+        const formattedDraft = `*SPECIALTY ROASTERS - PRIVATE DIRECT INQUIRY*\n\n` +
+                               `• *Client Name:* ${name}\n` +
+                               `• *Primary Objective:* ${objective}\n` +
+                               `• *Target Location:* ${zone}\n` +
+                               `• *Scale / Volume:* ${scale}\n\n` +
+                               `*Sensory Preferences:* "${details}"\n\n` +
+                               `Direct routing enabled.`;
+
+        // Direct routing open link (routed directly to empty template for custom insertion)
+        const targetUrl = `https://wa.me/+0000000000?text=${encodeURIComponent(formattedDraft)}`;
+        window.open(targetUrl, '_blank');
+        triggerToastNotification(currentLanguage === 'en' ? "Secure message formatted!" : "Mesazhi u formatua me sukses!");
+    }
+
+    // Handles Grid Filtering Operations
+    function renderBespokeGrid() {
+        const grid = document.getElementById('property-grid-container');
+        const emptyState = document.getElementById('no-listings');
+        grid.innerHTML = '';
+
+        // Run multi-tiered filtration algorithm
+        let filteredItems = portfolioListings;
+
+        // 1. Dropdown Location/Origin filter
+        if (filterValues.location !== 'all') {
+            const mappedLocation = filterValues.location === 'ethiopia' ? "Ethiopia Highlands" :
+                                   filterValues.location === 'colombia' ? "Colombia Andes" : "Yemeni Terraces";
+            filteredItems = filteredItems.filter(p => p.location_en.toLowerCase() === mappedLocation.toLowerCase());
+        }
+
+        // 2. Dropdown Roast Profile filter
+        if (filterValues.type !== 'all') {
+            filteredItems = filteredItems.filter(p => p.type.toLowerCase() === filterValues.type.toLowerCase());
+        }
+
+        // 3. Dropdown Availability status filter
+        let currentAvailability = filterValues.offer;
+        // Override with sliding tabs selector if active
+        if (currentGridFilter !== 'all') currentAvailability = currentGridFilter;
+
+        if (currentAvailability !== 'all') {
+            filteredItems = filteredItems.filter(p => p.offer.toLowerCase() === currentAvailability.toLowerCase());
+        }
+
+        // Render Empty state if null entries match
+        if (filteredItems.length === 0) {
+            emptyState.classList.remove('hidden');
+            return;
+        } else {
+            emptyState.classList.add('hidden');
+        }
+
+        // Build premium listing layouts dynamically
+        filteredItems.forEach(item => {
+            const title = currentLanguage === 'en' ? item.title_en : item.title_al;
+            const location = currentLanguage === 'en' ? item.location_en : item.location_al;
+            const badges = currentLanguage === 'en' ? item.badges_en : item.badges_al;
+            const isBrew = item.offer === 'Brew';
+
+            const formattedPrice = isBrew ? `€${item.price.toLocaleString()}/serv` : `€${item.price.toLocaleString()}/bag`;
+            const labelOffer = isBrew ? (currentLanguage === 'en' ? 'Brew' : 'Pije') : (currentLanguage === 'en' ? 'Bean Sacks' : 'Kokrra');
+
+            let badgesHtml = '';
+            badges.forEach(badge => {
+                badgesHtml += `<span class="bg-white/5 border border-white/5 px-2.5 py-1 rounded text-[9px] uppercase tracking-wider text-zinc-400 font-bold font-sans transition-colors duration-300 hover:bg-bronze-400/10 hover:text-bronze-200">${badge}</span>`;
+            });
+
+            const card = document.createElement('div');
+            card.className = "group bg-obsidian-900 rounded-3xl overflow-hidden border border-white/5 hover:border-bronze-400/30 shadow-lg hover:shadow-2xl transition-all duration-500 flex flex-col justify-between transform hover:-translate-y-1.5";
+            card.innerHTML = `
+                <div>
+                    <!-- Visual frame wrapper -->
+                    <div class="relative h-64 overflow-hidden bg-obsidian-950">
+                        <img src="${item.img}" alt="${title}" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" onerror="this.src='https://placehold.co/600x400/0A0A0C/C7925E?text=Preview+Locked'">
+                        
+                        <!-- Premium Availability glass badge -->
+                        <span class="absolute top-4 left-4 glass-panel text-[9px] uppercase tracking-widest text-bronze-400 font-extrabold px-3.5 py-1.5 rounded-lg">
+                            ${labelOffer}
+                        </span>
+                        
+                        <!-- Dimensional scope footprint indicator -->
+                        <span class="absolute bottom-4 right-4 bg-obsidian-950/80 backdrop-blur-md text-white text-[10px] uppercase tracking-widest font-semibold px-3 py-1.5 rounded-lg border border-white/10">
+                            ${item.area} ${isBrew ? 'ml' : 'g'}
+                        </span>
+                    </div>
+
+                    <!-- Metadata contents area -->
+                    <div class="p-8">
+                        <div class="flex items-center gap-1.5 text-[10px] text-bronze-400 uppercase tracking-widest font-semibold mb-3">
+                            <i class="fa-solid fa-location-crosshairs animate-pulse"></i>
+                            <span>${location}</span>
+                        </div>
+                        <h3 class="font-serif font-light text-2xl text-white tracking-wide leading-tight mb-4 group-hover:text-bronze-300 transition-colors duration-300 line-clamp-1 cursor-pointer" onclick="initiateListingInquiry(${item.id})">
+                            ${title}
+                        </h3>
+
+                        <!-- Quantitative details listing indicators -->
+                        <div class="flex gap-6 text-[11px] text-zinc-500 uppercase tracking-widest font-semibold border-b border-white/5 pb-5 mb-5 font-sans">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-fire-burner text-bronze-400/60"></i> ${item.beds}</span>
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-mug-hot text-bronze-400/60"></i> ${item.baths}</span>
+                        </div>
+
+                        <!-- Pill Tags -->
+                        <div class="flex flex-wrap gap-1.5">
+                            ${badgesHtml}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transaction values details base plate -->
+                <div class="bg-obsidian-950/60 px-8 py-5 border-t border-white/5 flex justify-between items-center">
+                    <div>
+                        <span class="text-[8px] uppercase tracking-[0.2em] text-zinc-500 block font-bold">Price Alignment</span>
+                        <span class="text-lg font-serif font-semibold text-bronze-400 concept-tooltip" data-tooltip="[This baseline pricing tier will be configured exactly to your wholesale menu]">${formattedPrice}</span>
+                    </div>
+                    <button onclick="initiateListingInquiry(${item.id})" class="h-10 px-4 bg-white/5 hover:bg-bronze-400 hover:text-obsidian-950 text-white font-bold rounded-lg text-[10px] uppercase tracking-widest transition-all duration-300 flex items-center gap-1.5 border border-white/10 group-hover:border-bronze-400">
+                        <span>Select Option</span>
+                        <i class="fa-solid fa-arrow-right text-[8px] transition-transform duration-300 group-hover:translate-x-1"></i>
+                    </button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    // High End visual scroll-reveal animation observer
+    function initializeScrollObserver() {
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal-node').forEach(node => {
+            obs.observe(node);
+        });
+    }
+
+    // Reset filters console elements back to defaults
+    function resetFiltersAndGrid() {
+        selectOption('dropdown-location', 'all', 'All Territories');
+        selectOption('dropdown-type', 'all', 'All Profiles');
+        selectOption('dropdown-offer', 'all', 'Brew & Bean');
+        setGridTab('all', document.getElementById('tab-all'));
+    }
+
+    function scrollToGrid() {
+        document.getElementById('menu-catalog').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Custom Toast engine
+    function triggerToastNotification(msg) {
+        const toast = document.getElementById('lux-toast');
+        const outputText = document.getElementById('lux-toast-msg');
+        outputText.innerText = msg;
+
+        toast.classList.remove('translate-y-32', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+
+        setTimeout(() => {
+            toast.classList.remove('translate-y-0', 'opacity-100');
+            toast.classList.add('translate-y-32', 'opacity-0');
+        }, 4000);
+    }
+
+    // Mobile menu drawer
+    function toggleMobileMenu() {
+        const panel = document.getElementById('mobile-menu');
+        const icon = document.getElementById('menu-icon');
+        if (panel.classList.contains('hidden')) {
+            panel.classList.remove('hidden');
+            icon.className = "fa-solid fa-xmark";
+        } else {
+            panel.classList.add('hidden');
+            icon.className = "fa-solid fa-bars-staggered";
+        }
+    }
+</script>
+</body>
+</html>
